@@ -1,5 +1,11 @@
 # Google Pay-Inspired Expense Sharing System (Data Science & Fairness Engine)
 
+[![Live App on Vercel](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel)](https://gpay-expense-sharing.vercel.app)
+[![Report PDF](https://img.shields.io/badge/Project%20Report-PDF-1A73E8)](https://gpay-expense-sharing.vercel.app/Google_Pay_Expense_Sharing_Report.pdf)
+
+- **Live Web App (Vercel):** https://gpay-expense-sharing.vercel.app
+- **Project Report (PDF):** https://gpay-expense-sharing.vercel.app/Google_Pay_Expense_Sharing_Report.pdf
+
 A modular, data-science-driven expense sharing and settlement platform inspired by **Google Pay (GPay) Groups & UPI Splits**. Built with Python, Pandas, NumPy, Scikit-learn, NetworkX, SciPy, Matplotlib, Seaborn, and ReportLab, it pairs **exact integer-paise fairness apportionment** with **graph-based debt simplification**, **anomaly detection**, **user persona clustering**, and **missed-payment risk prediction**.
 
 ---
