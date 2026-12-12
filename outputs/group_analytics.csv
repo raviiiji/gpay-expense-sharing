@@ -1,0 +1,5 @@
+group_id,expense_count,refund_count,gross_spend_inr,refund_total_inr,net_spend_inr,avg_expense_inr,median_expense_inr,top_category,missed_tx_volume_inr,raw_transfers,simplified_transfers,transfer_reduction_pct
+Roommates_Apt4B,94,1,680635.45,548.55,680086.9,7240.8,1383.33,Rent & Utilities,30858.75,10,4,60.0
+Goa_Trip_2026,63,0,303907.07,0.0,303907.07,4823.92,1733.81,Accommodation,89311.42,15,5,66.7
+Weekend_Roadtrip,52,1,191176.69,723.19,190453.5,3676.47,1010.27,Accommodation,1304.37,10,4,60.0
+Office_Lunch_Squad,85,3,180468.09,1429.12,179038.97,2123.15,765.21,Food & Dining,1715.06,13,5,61.5

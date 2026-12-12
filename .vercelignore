@@ -1,0 +1,14 @@
+.pytest_cache
+__pycache__
+.venv
+/submission
+/tests
+/reports
+/data
+/outputs
+/src
+/scripts
+/main.py
+/pyproject.toml
+/requirements.txt
+/README.md

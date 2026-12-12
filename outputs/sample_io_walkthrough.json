@@ -1,0 +1,155 @@
+{
+  "1_equal_split_rotating_rounding_fairness": {
+    "input": "3 consecutive \u20b91,000.00 lunches paid by Aarav among [Aarav, Bhavna, Chirag]",
+    "output": [
+      {
+        "tx_id": "SAMPLE-EQ-1",
+        "owed_inr": {
+          "Aarav": 333.34,
+          "Bhavna": 333.33,
+          "Chirag": 333.33
+        },
+        "net_delta_inr": {
+          "Aarav": 666.66,
+          "Bhavna": -333.33,
+          "Chirag": -333.33
+        },
+        "rounding_adj_paise": {
+          "Aarav": 1,
+          "Bhavna": 0,
+          "Chirag": 0
+        }
+      },
+      {
+        "tx_id": "SAMPLE-EQ-2",
+        "owed_inr": {
+          "Aarav": 333.33,
+          "Bhavna": 333.34,
+          "Chirag": 333.33
+        },
+        "net_delta_inr": {
+          "Aarav": 666.67,
+          "Bhavna": -333.34,
+          "Chirag": -333.33
+        },
+        "rounding_adj_paise": {
+          "Aarav": 0,
+          "Bhavna": 1,
+          "Chirag": 0
+        }
+      },
+      {
+        "tx_id": "SAMPLE-EQ-3",
+        "owed_inr": {
+          "Aarav": 333.33,
+          "Bhavna": 333.33,
+          "Chirag": 333.34
+        },
+        "net_delta_inr": {
+          "Aarav": 666.67,
+          "Bhavna": -333.33,
+          "Chirag": -333.34
+        },
+        "rounding_adj_paise": {
+          "Aarav": 0,
+          "Bhavna": 0,
+          "Chirag": 1
+        }
+      }
+    ],
+    "cumulative_rounding_bias_millipaise": {
+      "Aarav": 1,
+      "Bhavna": 1,
+      "Chirag": 1
+    }
+  },
+  "2_weighted_split": {
+    "input": "\u20b946,000.00 rent paid by Aarav with room weights {Aarav:1.3, Bhavna:1.3, Chirag:1.0, Diya:1.0}",
+    "owed_inr": {
+      "Aarav": 13000.0,
+      "Bhavna": 13000.0,
+      "Chirag": 10000.0,
+      "Diya": 10000.0
+    },
+    "net_delta_inr": {
+      "Aarav": 33000.0,
+      "Bhavna": -13000.0,
+      "Chirag": -10000.0,
+      "Diya": -10000.0
+    }
+  },
+  "3_multi_payer_and_percentage_split": {
+    "input": "\u20b912,000.00 villa paid unevenly (Aarav \u20b98,500, Bhavna \u20b93,500), split [25%, 25%, 30%, 20%]",
+    "paid_by_inr": {
+      "Aarav": 8500.0,
+      "Bhavna": 3500.0,
+      "Farah": 0.0,
+      "Gaurav": 0.0
+    },
+    "owed_inr": {
+      "Aarav": 3000.0,
+      "Bhavna": 3000.0,
+      "Farah": 3600.0,
+      "Gaurav": 2400.0
+    },
+    "net_delta_inr": {
+      "Aarav": 5500.0,
+      "Bhavna": 500.0,
+      "Farah": -3600.0,
+      "Gaurav": -2400.0
+    }
+  },
+  "4_proportional_partial_refund": {
+    "input": "\u20b94,000.00 merchant partial refund credited to Aarav for SAMPLE-MULTI-01 (25/25/30/20)",
+    "refund_net_delta_inr": {
+      "Aarav": -3000.0,
+      "Bhavna": 1000.0,
+      "Farah": 1200.0,
+      "Gaurav": 800.0
+    },
+    "combined_net_after_refund_inr": {
+      "Aarav": 2500.0,
+      "Bhavna": 1500.0,
+      "Farah": -2400.0,
+      "Gaurav": -1600.0
+    }
+  },
+  "5_debt_simplification": {
+    "input_net_balances_inr": {
+      "Aarav": 4500.0,
+      "Bhavna": 1500.0,
+      "Chirag": -2000.0,
+      "Diya": -1500.0,
+      "Eshan": -2500.0
+    },
+    "simplified_transfers": [
+      {
+        "group_id": "Demo_Group",
+        "from_user": "Diya",
+        "to_user": "Bhavna",
+        "amount_paise": 150000,
+        "amount_inr": 1500.0,
+        "is_overdue_risk": false,
+        "reliability_note": "Trusted (Reliability 100.0/100)"
+      },
+      {
+        "group_id": "Demo_Group",
+        "from_user": "Eshan",
+        "to_user": "Aarav",
+        "amount_paise": 250000,
+        "amount_inr": 2500.0,
+        "is_overdue_risk": false,
+        "reliability_note": "Trusted (Reliability 100.0/100)"
+      },
+      {
+        "group_id": "Demo_Group",
+        "from_user": "Chirag",
+        "to_user": "Aarav",
+        "amount_paise": 200000,
+        "amount_inr": 2000.0,
+        "is_overdue_risk": false,
+        "reliability_note": "Trusted (Reliability 100.0/100)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+group_id,from_user,to_user,amount_paise,amount_inr,is_overdue_risk,reliability_note
+Goa_Trip_2026,Ishaan,Bhavna,3761881,37618.81,True,"High risk (Reliability 47.6/100, 25 missed)"
+Goa_Trip_2026,Aarav,Bhavna,1834442,18344.42,True,"High risk (Reliability 93.1/100, 3 missed)"
+Goa_Trip_2026,Hina,Farah,1358469,13584.69,False,Trusted (Reliability 82.5/100)
+Goa_Trip_2026,Gaurav,Bhavna,668006,6680.06,True,"High risk (Reliability 67.7/100, 11 missed)"
+Goa_Trip_2026,Gaurav,Farah,230645,2306.45,True,"High risk (Reliability 67.7/100, 11 missed)"
+Office_Lunch_Squad,Eshan,Aarav,3636163,36361.63,True,"High risk (Reliability 58.2/100, 34 missed)"
+Office_Lunch_Squad,Chirag,Farah,1083595,10835.95,True,"High risk (Reliability 84.1/100, 9 missed)"
+Office_Lunch_Squad,Chirag,Aarav,872689,8726.89,True,"High risk (Reliability 84.1/100, 9 missed)"
+Office_Lunch_Squad,Diya,Jaya,196092,1960.92,True,"High risk (Reliability 90.4/100, 3 missed)"
+Office_Lunch_Squad,Diya,Aarav,141148,1411.48,True,"High risk (Reliability 90.4/100, 3 missed)"
+Roommates_Apt4B,Chirag,Eshan,3576875,35768.75,True,"High risk (Reliability 84.1/100, 9 missed)"
+Roommates_Apt4B,Diya,Eshan,2106671,21066.71,True,"High risk (Reliability 90.4/100, 3 missed)"
+Roommates_Apt4B,Bhavna,Eshan,573572,5735.72,False,Trusted (Reliability 90.7/100)
+Roommates_Apt4B,Bhavna,Aarav,509915,5099.15,False,Trusted (Reliability 90.7/100)
+Weekend_Roadtrip,Ishaan,Gaurav,2546371,25463.71,True,"High risk (Reliability 47.6/100, 25 missed)"
+Weekend_Roadtrip,Jaya,Aarav,623979,6239.79,True,"High risk (Reliability 86.8/100, 4 missed)"
+Weekend_Roadtrip,Hina,Aarav,351663,3516.63,False,Trusted (Reliability 82.5/100)
+Weekend_Roadtrip,Ishaan,Aarav,127645,1276.45,True,"High risk (Reliability 47.6/100, 25 missed)"

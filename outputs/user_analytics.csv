@@ -1,0 +1,11 @@
+user,transactions_participated,total_paid_inr,total_consumed_inr,net_balance_inr,unsettled_exposure_inr,avg_share_inr,paid_to_consumed_ratio,debtor_obligations,settled_count,partial_count,missed_count,pending_count,on_time_rate,missed_rate,avg_delay_days,overdue_exposure_inr,reliability_score,reliability_tier,cluster_id,pca_1,pca_2,persona
+Bhavna,125,263164.68,211356.26,51808.42,170739.55,1690.85,1.245,89,81,6,2,0,0.91,0.022,2.68,26369.91,90.7,Trusted,2,1.582,1.65,Anchor Payer
+Aarav,164,310665.41,266377.81,44287.6,200335.53,1624.25,1.166,91,85,3,3,0,0.934,0.033,1.48,21312.66,93.1,Trusted,2,1.735,1.437,Anchor Payer
+Farah,95,87847.99,61120.9,26727.09,52295.6,643.38,1.437,57,52,3,1,1,0.929,0.018,1.63,11965.42,93.0,Trusted,1,1.889,-1.419,Balanced Settler
+Eshan,149,207331.38,181121.83,26209.55,88513.42,1215.58,1.145,119,75,8,34,2,0.641,0.291,10.11,69820.44,58.2,High Missed-Payment Risk,0,-2.213,0.527,Late / High-Risk Settler
+Gaurav,84,96272.36,79795.16,16477.2,48050.33,949.94,1.206,61,43,7,11,0,0.705,0.18,7.51,20715.39,67.7,Moderate Risk,0,-0.971,-0.352,Late / High-Risk Settler
+Jaya,100,54038.3,58317.17,-4278.87,25798.09,583.17,0.927,69,60,4,4,1,0.882,0.059,3.83,12299.21,86.8,Trusted,1,0.585,-1.606,Balanced Settler
+Hina,82,65035.93,82137.25,-17101.32,24550.82,1001.67,0.792,54,44,8,2,0,0.815,0.037,3.63,18951.46,82.5,Moderate Risk,1,0.373,-0.398,Balanced Settler
+Diya,143,140574.78,165013.89,-24439.11,73155.45,1153.94,0.852,94,85,5,3,1,0.914,0.032,3.07,33099.38,90.4,Trusted,1,0.983,0.032,Balanced Settler
+Chirag,139,101917.42,157249.01,-55331.59,58650.86,1131.29,0.648,109,93,6,9,1,0.861,0.083,4.59,20825.8,84.1,Moderate Risk,1,0.052,-0.005,Balanced Settler
+Ishaan,83,26638.19,90997.16,-64358.97,-25619.9,1096.35,0.293,72,38,9,25,0,0.528,0.347,11.04,34256.7,47.6,High Missed-Payment Risk,0,-4.016,0.134,Late / High-Risk Settler

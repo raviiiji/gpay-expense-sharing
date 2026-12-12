@@ -1,0 +1,1117 @@
+{
+  "metrics": {
+    "preprocessing": {
+      "raw_row_count": 307,
+      "cleaned_row_count": 299,
+      "duplicates_removed": 6,
+      "invalid_rows_dropped": 2,
+      "fx_conversions_applied": 16,
+      "categories_imputed": 11,
+      "participants_imputed": 9,
+      "refunds_linked": 5,
+      "outliers_flagged": 9,
+      "notes": [
+        "Normalized 16 foreign-currency transactions to INR.",
+        "Removed 6 duplicate webhook retries within 300s window.",
+        "Dropped 2 zero/corrupt transactions.",
+        "Imputed 11 missing categories via description keywords and 9 missing participant lists from group rosters.",
+        "Linked 5 refund events to parent expenses and flagged 9 IQR+Z-score outliers."
+      ]
+    },
+    "parity_jains_index": 0.9017,
+    "rounding_benchmark": {
+      "users": [
+        "Aarav",
+        "Bhavna",
+        "Chirag",
+        "Diya",
+        "Eshan",
+        "Farah",
+        "Gaurav",
+        "Hina",
+        "Ishaan",
+        "Jaya"
+      ],
+      "fair_bias_paise": {
+        "Aarav": 0.206,
+        "Bhavna": -0.281,
+        "Chirag": -0.135,
+        "Diya": 0.758,
+        "Eshan": 0.29,
+        "Farah": -0.072,
+        "Gaurav": -0.142,
+        "Hina": -0.109,
+        "Ishaan": -0.444,
+        "Jaya": -0.075
+      },
+      "naive_bias_paise": {
+        "Aarav": 39.206,
+        "Bhavna": 9.719,
+        "Chirag": 13.865,
+        "Diya": -0.242,
+        "Eshan": -15.71,
+        "Farah": -5.072,
+        "Gaurav": 3.858,
+        "Hina": -6.109,
+        "Ishaan": -15.444,
+        "Jaya": -24.075
+      },
+      "fair_max_abs_bias_paise": 0.758,
+      "naive_max_abs_bias_paise": 39.206,
+      "fair_std_paise": 0.322,
+      "naive_std_paise": 17.224,
+      "fair_gini": 0.4046,
+      "naive_gini": 0.4333
+    },
+    "cluster_meta": {
+      "pca_explained_variance_ratio": [
+        0.65,
+        0.1992
+      ],
+      "cluster_summary": {
+        "Anchor Payer": {
+          "paid_to_consumed_ratio": 1.21,
+          "reliability_score": 91.9,
+          "avg_delay_days": 2.08,
+          "net_balance_inr": 48048.01
+        },
+        "Balanced Settler": {
+          "paid_to_consumed_ratio": 0.93,
+          "reliability_score": 87.36,
+          "avg_delay_days": 3.35,
+          "net_balance_inr": -14884.76
+        },
+        "Late / High-Risk Settler": {
+          "paid_to_consumed_ratio": 0.88,
+          "reliability_score": 57.83,
+          "avg_delay_days": 9.55,
+          "net_balance_inr": -7224.07
+        }
+      }
+    },
+    "risk_model_metrics": {
+      "n_samples": 291,
+      "positive_rate": 0.4158,
+      "roc_auc_cv_mean": 0.7182,
+      "roc_auc_cv_std": 0.0541,
+      "accuracy_cv_mean": 0.6493,
+      "feature_coefficients": {
+        "log_amount": 0.3296,
+        "participant_count": 0.5754,
+        "is_custom_split": -0.147,
+        "max_debtor_missed_rate": 0.3227
+      }
+    },
+    "total_raw_transfers": 48,
+    "total_simplified_transfers": 18,
+    "total_anomalies_flagged": 14,
+    "total_overdue_exposure_inr": 272128.34,
+    "chart_paths": [
+      "outputs\\charts\\01_spending_by_category_and_group.png",
+      "outputs\\charts\\02_user_cashflow_and_balances.png",
+      "outputs\\charts\\03_monthly_spending_trends.png",
+      "outputs\\charts\\04_debt_simplification_network.png",
+      "outputs\\charts\\05_fairness_and_reliability_dashboard.png",
+      "outputs\\charts\\06_user_clustering_pca.png"
+    ]
+  },
+  "groups": [
+    {
+      "group_id": "Roommates_Apt4B",
+      "expense_count": 94,
+      "refund_count": 1,
+      "gross_spend_inr": 680635.45,
+      "refund_total_inr": 548.55,
+      "net_spend_inr": 680086.9,
+      "avg_expense_inr": 7240.8,
+      "median_expense_inr": 1383.33,
+      "top_category": "Rent & Utilities",
+      "missed_tx_volume_inr": 30858.75,
+      "raw_transfers": 10,
+      "simplified_transfers": 4,
+      "transfer_reduction_pct": 60.0
+    },
+    {
+      "group_id": "Goa_Trip_2026",
+      "expense_count": 63,
+      "refund_count": 0,
+      "gross_spend_inr": 303907.07,
+      "refund_total_inr": 0.0,
+      "net_spend_inr": 303907.07,
+      "avg_expense_inr": 4823.92,
+      "median_expense_inr": 1733.81,
+      "top_category": "Accommodation",
+      "missed_tx_volume_inr": 89311.42,
+      "raw_transfers": 15,
+      "simplified_transfers": 5,
+      "transfer_reduction_pct": 66.7
+    },
+    {
+      "group_id": "Weekend_Roadtrip",
+      "expense_count": 52,
+      "refund_count": 1,
+      "gross_spend_inr": 191176.69,
+      "refund_total_inr": 723.19,
+      "net_spend_inr": 190453.5,
+      "avg_expense_inr": 3676.47,
+      "median_expense_inr": 1010.27,
+      "top_category": "Accommodation",
+      "missed_tx_volume_inr": 1304.37,
+      "raw_transfers": 10,
+      "simplified_transfers": 4,
+      "transfer_reduction_pct": 60.0
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "expense_count": 85,
+      "refund_count": 3,
+      "gross_spend_inr": 180468.09,
+      "refund_total_inr": 1429.12,
+      "net_spend_inr": 179038.97,
+      "avg_expense_inr": 2123.15,
+      "median_expense_inr": 765.21,
+      "top_category": "Food & Dining",
+      "missed_tx_volume_inr": 1715.06,
+      "raw_transfers": 13,
+      "simplified_transfers": 5,
+      "transfer_reduction_pct": 61.5
+    }
+  ],
+  "users": [
+    {
+      "user": "Bhavna",
+      "transactions_participated": 125,
+      "total_paid_inr": 263164.68,
+      "total_consumed_inr": 211356.26,
+      "net_balance_inr": 51808.42,
+      "unsettled_exposure_inr": 170739.55,
+      "avg_share_inr": 1690.85,
+      "paid_to_consumed_ratio": 1.245,
+      "debtor_obligations": 89,
+      "settled_count": 81,
+      "partial_count": 6,
+      "missed_count": 2,
+      "pending_count": 0,
+      "on_time_rate": 0.91,
+      "missed_rate": 0.022,
+      "avg_delay_days": 2.68,
+      "overdue_exposure_inr": 26369.91,
+      "reliability_score": 90.7,
+      "reliability_tier": "Trusted",
+      "cluster_id": 2,
+      "pca_1": 1.582,
+      "pca_2": 1.65,
+      "persona": "Anchor Payer"
+    },
+    {
+      "user": "Aarav",
+      "transactions_participated": 164,
+      "total_paid_inr": 310665.41,
+      "total_consumed_inr": 266377.81,
+      "net_balance_inr": 44287.6,
+      "unsettled_exposure_inr": 200335.53,
+      "avg_share_inr": 1624.25,
+      "paid_to_consumed_ratio": 1.166,
+      "debtor_obligations": 91,
+      "settled_count": 85,
+      "partial_count": 3,
+      "missed_count": 3,
+      "pending_count": 0,
+      "on_time_rate": 0.934,
+      "missed_rate": 0.033,
+      "avg_delay_days": 1.48,
+      "overdue_exposure_inr": 21312.66,
+      "reliability_score": 93.1,
+      "reliability_tier": "Trusted",
+      "cluster_id": 2,
+      "pca_1": 1.735,
+      "pca_2": 1.437,
+      "persona": "Anchor Payer"
+    },
+    {
+      "user": "Farah",
+      "transactions_participated": 95,
+      "total_paid_inr": 87847.99,
+      "total_consumed_inr": 61120.9,
+      "net_balance_inr": 26727.09,
+      "unsettled_exposure_inr": 52295.6,
+      "avg_share_inr": 643.38,
+      "paid_to_consumed_ratio": 1.437,
+      "debtor_obligations": 57,
+      "settled_count": 52,
+      "partial_count": 3,
+      "missed_count": 1,
+      "pending_count": 1,
+      "on_time_rate": 0.929,
+      "missed_rate": 0.018,
+      "avg_delay_days": 1.63,
+      "overdue_exposure_inr": 11965.42,
+      "reliability_score": 93.0,
+      "reliability_tier": "Trusted",
+      "cluster_id": 1,
+      "pca_1": 1.889,
+      "pca_2": -1.419,
+      "persona": "Balanced Settler"
+    },
+    {
+      "user": "Eshan",
+      "transactions_participated": 149,
+      "total_paid_inr": 207331.38,
+      "total_consumed_inr": 181121.83,
+      "net_balance_inr": 26209.55,
+      "unsettled_exposure_inr": 88513.42,
+      "avg_share_inr": 1215.58,
+      "paid_to_consumed_ratio": 1.145,
+      "debtor_obligations": 119,
+      "settled_count": 75,
+      "partial_count": 8,
+      "missed_count": 34,
+      "pending_count": 2,
+      "on_time_rate": 0.641,
+      "missed_rate": 0.291,
+      "avg_delay_days": 10.11,
+      "overdue_exposure_inr": 69820.44,
+      "reliability_score": 58.2,
+      "reliability_tier": "High Missed-Payment Risk",
+      "cluster_id": 0,
+      "pca_1": -2.213,
+      "pca_2": 0.527,
+      "persona": "Late / High-Risk Settler"
+    },
+    {
+      "user": "Gaurav",
+      "transactions_participated": 84,
+      "total_paid_inr": 96272.36,
+      "total_consumed_inr": 79795.16,
+      "net_balance_inr": 16477.2,
+      "unsettled_exposure_inr": 48050.33,
+      "avg_share_inr": 949.94,
+      "paid_to_consumed_ratio": 1.206,
+      "debtor_obligations": 61,
+      "settled_count": 43,
+      "partial_count": 7,
+      "missed_count": 11,
+      "pending_count": 0,
+      "on_time_rate": 0.705,
+      "missed_rate": 0.18,
+      "avg_delay_days": 7.51,
+      "overdue_exposure_inr": 20715.39,
+      "reliability_score": 67.7,
+      "reliability_tier": "Moderate Risk",
+      "cluster_id": 0,
+      "pca_1": -0.971,
+      "pca_2": -0.352,
+      "persona": "Late / High-Risk Settler"
+    },
+    {
+      "user": "Jaya",
+      "transactions_participated": 100,
+      "total_paid_inr": 54038.3,
+      "total_consumed_inr": 58317.17,
+      "net_balance_inr": -4278.87,
+      "unsettled_exposure_inr": 25798.09,
+      "avg_share_inr": 583.17,
+      "paid_to_consumed_ratio": 0.927,
+      "debtor_obligations": 69,
+      "settled_count": 60,
+      "partial_count": 4,
+      "missed_count": 4,
+      "pending_count": 1,
+      "on_time_rate": 0.882,
+      "missed_rate": 0.059,
+      "avg_delay_days": 3.83,
+      "overdue_exposure_inr": 12299.21,
+      "reliability_score": 86.8,
+      "reliability_tier": "Trusted",
+      "cluster_id": 1,
+      "pca_1": 0.585,
+      "pca_2": -1.606,
+      "persona": "Balanced Settler"
+    },
+    {
+      "user": "Hina",
+      "transactions_participated": 82,
+      "total_paid_inr": 65035.93,
+      "total_consumed_inr": 82137.25,
+      "net_balance_inr": -17101.32,
+      "unsettled_exposure_inr": 24550.82,
+      "avg_share_inr": 1001.67,
+      "paid_to_consumed_ratio": 0.792,
+      "debtor_obligations": 54,
+      "settled_count": 44,
+      "partial_count": 8,
+      "missed_count": 2,
+      "pending_count": 0,
+      "on_time_rate": 0.815,
+      "missed_rate": 0.037,
+      "avg_delay_days": 3.63,
+      "overdue_exposure_inr": 18951.46,
+      "reliability_score": 82.5,
+      "reliability_tier": "Moderate Risk",
+      "cluster_id": 1,
+      "pca_1": 0.373,
+      "pca_2": -0.398,
+      "persona": "Balanced Settler"
+    },
+    {
+      "user": "Diya",
+      "transactions_participated": 143,
+      "total_paid_inr": 140574.78,
+      "total_consumed_inr": 165013.89,
+      "net_balance_inr": -24439.11,
+      "unsettled_exposure_inr": 73155.45,
+      "avg_share_inr": 1153.94,
+      "paid_to_consumed_ratio": 0.852,
+      "debtor_obligations": 94,
+      "settled_count": 85,
+      "partial_count": 5,
+      "missed_count": 3,
+      "pending_count": 1,
+      "on_time_rate": 0.914,
+      "missed_rate": 0.032,
+      "avg_delay_days": 3.07,
+      "overdue_exposure_inr": 33099.38,
+      "reliability_score": 90.4,
+      "reliability_tier": "Trusted",
+      "cluster_id": 1,
+      "pca_1": 0.983,
+      "pca_2": 0.032,
+      "persona": "Balanced Settler"
+    },
+    {
+      "user": "Chirag",
+      "transactions_participated": 139,
+      "total_paid_inr": 101917.42,
+      "total_consumed_inr": 157249.01,
+      "net_balance_inr": -55331.59,
+      "unsettled_exposure_inr": 58650.86,
+      "avg_share_inr": 1131.29,
+      "paid_to_consumed_ratio": 0.648,
+      "debtor_obligations": 109,
+      "settled_count": 93,
+      "partial_count": 6,
+      "missed_count": 9,
+      "pending_count": 1,
+      "on_time_rate": 0.861,
+      "missed_rate": 0.083,
+      "avg_delay_days": 4.59,
+      "overdue_exposure_inr": 20825.8,
+      "reliability_score": 84.1,
+      "reliability_tier": "Moderate Risk",
+      "cluster_id": 1,
+      "pca_1": 0.052,
+      "pca_2": -0.005,
+      "persona": "Balanced Settler"
+    },
+    {
+      "user": "Ishaan",
+      "transactions_participated": 83,
+      "total_paid_inr": 26638.19,
+      "total_consumed_inr": 90997.16,
+      "net_balance_inr": -64358.97,
+      "unsettled_exposure_inr": -25619.9,
+      "avg_share_inr": 1096.35,
+      "paid_to_consumed_ratio": 0.293,
+      "debtor_obligations": 72,
+      "settled_count": 38,
+      "partial_count": 9,
+      "missed_count": 25,
+      "pending_count": 0,
+      "on_time_rate": 0.528,
+      "missed_rate": 0.347,
+      "avg_delay_days": 11.04,
+      "overdue_exposure_inr": 34256.7,
+      "reliability_score": 47.6,
+      "reliability_tier": "High Missed-Payment Risk",
+      "cluster_id": 0,
+      "pca_1": -4.016,
+      "pca_2": 0.134,
+      "persona": "Late / High-Risk Settler"
+    }
+  ],
+  "anomalies": [
+    {
+      "tx_id": "GPAY-ANOM-02",
+      "timestamp": "2026-08-06 05:00:00",
+      "group_id": "Goa_Trip_2026",
+      "category": "Accommodation",
+      "description": "Last-minute private yacht & villa upgrade",
+      "payer": "Bhavna",
+      "amount_inr": 68900.0,
+      "group_zscore": 6.779,
+      "anomaly_score": 0.2178,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-ANOM-01",
+      "timestamp": "2026-07-02 05:00:00",
+      "group_id": "Office_Lunch_Squad",
+      "category": "Food & Dining",
+      "description": "Team celebration champagne & steakhouse",
+      "payer": "Aarav",
+      "amount_inr": 46500.0,
+      "group_zscore": 8.451,
+      "anomaly_score": 0.2054,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0230",
+      "timestamp": "2026-08-06 11:10:00",
+      "group_id": "Goa_Trip_2026",
+      "category": "Accommodation",
+      "description": "Goa beachfront villa booking",
+      "payer": "Aarav",
+      "amount_inr": 22273.9,
+      "group_zscore": 1.846,
+      "anomaly_score": 0.1029,
+      "is_iqr_outlier": false,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-ANOM-03",
+      "timestamp": "2026-09-10 05:00:00",
+      "group_id": "Weekend_Roadtrip",
+      "category": "Transport",
+      "description": "Emergency SUV transmission repair",
+      "payer": "Gaurav",
+      "amount_inr": 34200.0,
+      "group_zscore": 4.983,
+      "anomaly_score": 0.0975,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0258",
+      "timestamp": "2026-10-14 22:05:00",
+      "group_id": "Weekend_Roadtrip",
+      "category": "Accommodation",
+      "description": "Goa beachfront villa booking",
+      "payer": "Hina",
+      "amount_inr": 20425.25,
+      "group_zscore": 2.734,
+      "anomaly_score": 0.0535,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0143",
+      "timestamp": "2026-10-10 12:48:00",
+      "group_id": "Weekend_Roadtrip",
+      "category": "Transport",
+      "description": "Auto & metro commute",
+      "payer": "Hina",
+      "amount_inr": 149.17,
+      "group_zscore": -0.576,
+      "anomaly_score": 0.045,
+      "is_iqr_outlier": false,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-ANOM-04",
+      "timestamp": "2026-10-15 05:00:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Groceries",
+      "description": "Accidental bulk catering order",
+      "payer": "Chirag",
+      "amount_inr": 29800.0,
+      "group_zscore": 1.657,
+      "anomaly_score": 0.0244,
+      "is_iqr_outlier": false,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0095",
+      "timestamp": "2026-10-14 13:03:00",
+      "group_id": "Weekend_Roadtrip",
+      "category": "Accommodation",
+      "description": "Goa beachfront villa booking",
+      "payer": "Aarav",
+      "amount_inr": 16418.79,
+      "group_zscore": 2.08,
+      "anomaly_score": 0.0045,
+      "is_iqr_outlier": false,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0285",
+      "timestamp": "2026-08-05 13:36:00",
+      "group_id": "Goa_Trip_2026",
+      "category": "Accommodation",
+      "description": "Goa beachfront villa booking",
+      "payer": "Farah",
+      "amount_inr": 22979.75,
+      "group_zscore": 1.921,
+      "anomaly_score": 0.0015,
+      "is_iqr_outlier": false,
+      "iso_anomaly_flag": true
+    },
+    {
+      "tx_id": "GPAY-0107",
+      "timestamp": "2026-06-09 11:41:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Rent & Utilities",
+      "description": "Monthly apartment rent",
+      "payer": "Aarav",
+      "amount_inr": 43732.4,
+      "group_zscore": 2.68,
+      "anomaly_score": -0.0147,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": false
+    },
+    {
+      "tx_id": "GPAY-0154",
+      "timestamp": "2026-10-08 11:40:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Rent & Utilities",
+      "description": "Monthly apartment rent",
+      "payer": "Bhavna",
+      "amount_inr": 44496.03,
+      "group_zscore": 2.736,
+      "anomaly_score": -0.0153,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": false
+    },
+    {
+      "tx_id": "GPAY-0054",
+      "timestamp": "2026-06-18 11:24:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Rent & Utilities",
+      "description": "Monthly apartment rent",
+      "payer": "Eshan",
+      "amount_inr": 44473.2,
+      "group_zscore": 2.734,
+      "anomaly_score": -0.0153,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": false
+    },
+    {
+      "tx_id": "GPAY-0036",
+      "timestamp": "2026-07-24 13:52:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Rent & Utilities",
+      "description": "Monthly apartment rent",
+      "payer": "Eshan",
+      "amount_inr": 42648.04,
+      "group_zscore": 2.6,
+      "anomaly_score": -0.0348,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": false
+    },
+    {
+      "tx_id": "GPAY-0237",
+      "timestamp": "2026-09-28 11:39:00",
+      "group_id": "Roommates_Apt4B",
+      "category": "Rent & Utilities",
+      "description": "Monthly apartment rent",
+      "payer": "Diya",
+      "amount_inr": 42271.48,
+      "group_zscore": 2.572,
+      "anomaly_score": -0.0355,
+      "is_iqr_outlier": true,
+      "iso_anomaly_flag": false
+    }
+  ],
+  "settlements": [
+    {
+      "group_id": "Goa_Trip_2026",
+      "from_user": "Ishaan",
+      "to_user": "Bhavna",
+      "amount_paise": 3761881,
+      "amount_inr": 37618.81,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 47.6/100, 25 missed)"
+    },
+    {
+      "group_id": "Goa_Trip_2026",
+      "from_user": "Aarav",
+      "to_user": "Bhavna",
+      "amount_paise": 1834442,
+      "amount_inr": 18344.42,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 93.1/100, 3 missed)"
+    },
+    {
+      "group_id": "Goa_Trip_2026",
+      "from_user": "Hina",
+      "to_user": "Farah",
+      "amount_paise": 1358469,
+      "amount_inr": 13584.69,
+      "is_overdue_risk": false,
+      "reliability_note": "Trusted (Reliability 82.5/100)"
+    },
+    {
+      "group_id": "Goa_Trip_2026",
+      "from_user": "Gaurav",
+      "to_user": "Bhavna",
+      "amount_paise": 668006,
+      "amount_inr": 6680.06,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 67.7/100, 11 missed)"
+    },
+    {
+      "group_id": "Goa_Trip_2026",
+      "from_user": "Gaurav",
+      "to_user": "Farah",
+      "amount_paise": 230645,
+      "amount_inr": 2306.45,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 67.7/100, 11 missed)"
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Eshan",
+      "to_user": "Aarav",
+      "amount_paise": 3636163,
+      "amount_inr": 36361.63,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 58.2/100, 34 missed)"
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Chirag",
+      "to_user": "Farah",
+      "amount_paise": 1083595,
+      "amount_inr": 10835.95,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 84.1/100, 9 missed)"
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Chirag",
+      "to_user": "Aarav",
+      "amount_paise": 872689,
+      "amount_inr": 8726.89,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 84.1/100, 9 missed)"
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Diya",
+      "to_user": "Jaya",
+      "amount_paise": 196092,
+      "amount_inr": 1960.92,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 90.4/100, 3 missed)"
+    },
+    {
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Diya",
+      "to_user": "Aarav",
+      "amount_paise": 141148,
+      "amount_inr": 1411.48,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 90.4/100, 3 missed)"
+    },
+    {
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Eshan",
+      "amount_paise": 3576875,
+      "amount_inr": 35768.75,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 84.1/100, 9 missed)"
+    },
+    {
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Diya",
+      "to_user": "Eshan",
+      "amount_paise": 2106671,
+      "amount_inr": 21066.71,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 90.4/100, 3 missed)"
+    },
+    {
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Bhavna",
+      "to_user": "Eshan",
+      "amount_paise": 573572,
+      "amount_inr": 5735.72,
+      "is_overdue_risk": false,
+      "reliability_note": "Trusted (Reliability 90.7/100)"
+    },
+    {
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Bhavna",
+      "to_user": "Aarav",
+      "amount_paise": 509915,
+      "amount_inr": 5099.15,
+      "is_overdue_risk": false,
+      "reliability_note": "Trusted (Reliability 90.7/100)"
+    },
+    {
+      "group_id": "Weekend_Roadtrip",
+      "from_user": "Ishaan",
+      "to_user": "Gaurav",
+      "amount_paise": 2546371,
+      "amount_inr": 25463.71,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 47.6/100, 25 missed)"
+    },
+    {
+      "group_id": "Weekend_Roadtrip",
+      "from_user": "Jaya",
+      "to_user": "Aarav",
+      "amount_paise": 623979,
+      "amount_inr": 6239.79,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 86.8/100, 4 missed)"
+    },
+    {
+      "group_id": "Weekend_Roadtrip",
+      "from_user": "Hina",
+      "to_user": "Aarav",
+      "amount_paise": 351663,
+      "amount_inr": 3516.63,
+      "is_overdue_risk": false,
+      "reliability_note": "Trusted (Reliability 82.5/100)"
+    },
+    {
+      "group_id": "Weekend_Roadtrip",
+      "from_user": "Ishaan",
+      "to_user": "Aarav",
+      "amount_paise": 127645,
+      "amount_inr": 1276.45,
+      "is_overdue_risk": true,
+      "reliability_note": "High risk (Reliability 47.6/100, 25 missed)"
+    }
+  ],
+  "overdue_sample": [
+    {
+      "tx_id": "GPAY-0010",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Eshan",
+      "status": "partial",
+      "unpaid_inr": 3079.3,
+      "due_date": "2026-06-09"
+    },
+    {
+      "tx_id": "GPAY-0222",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Eshan",
+      "to_user": "Aarav",
+      "status": "missed",
+      "unpaid_inr": 726.36,
+      "due_date": "2026-06-13"
+    },
+    {
+      "tx_id": "GPAY-0107",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Aarav",
+      "status": "missed",
+      "unpaid_inr": 7809.36,
+      "due_date": "2026-06-16"
+    },
+    {
+      "tx_id": "GPAY-0151",
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Chirag",
+      "to_user": "Diya",
+      "status": "missed",
+      "unpaid_inr": 522.69,
+      "due_date": "2026-06-17"
+    },
+    {
+      "tx_id": "GPAY-0158",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Diya",
+      "status": "missed",
+      "unpaid_inr": 121.75,
+      "due_date": "2026-06-20"
+    },
+    {
+      "tx_id": "GPAY-0158",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Bhavna",
+      "status": "missed",
+      "unpaid_inr": 142.93,
+      "due_date": "2026-06-20"
+    },
+    {
+      "tx_id": "GPAY-0158",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Eshan",
+      "to_user": "Diya",
+      "status": "missed",
+      "unpaid_inr": 121.76,
+      "due_date": "2026-06-20"
+    },
+    {
+      "tx_id": "GPAY-0158",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Eshan",
+      "to_user": "Bhavna",
+      "status": "missed",
+      "unpaid_inr": 142.93,
+      "due_date": "2026-06-20"
+    },
+    {
+      "tx_id": "GPAY-0220",
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Eshan",
+      "to_user": "Farah",
+      "status": "partial",
+      "unpaid_inr": 396.15,
+      "due_date": "2026-06-21"
+    },
+    {
+      "tx_id": "GPAY-0054",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Diya",
+      "to_user": "Eshan",
+      "status": "missed",
+      "unpaid_inr": 7941.64,
+      "due_date": "2026-06-25"
+    },
+    {
+      "tx_id": "GPAY-0278",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Bhavna",
+      "status": "partial",
+      "unpaid_inr": 93.2,
+      "due_date": "2026-06-26"
+    },
+    {
+      "tx_id": "GPAY-0197",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 208.29,
+      "due_date": "2026-06-26"
+    },
+    {
+      "tx_id": "GPAY-0197",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Chirag",
+      "to_user": "Eshan",
+      "status": "partial",
+      "unpaid_inr": 69.43,
+      "due_date": "2026-06-26"
+    },
+    {
+      "tx_id": "GPAY-0115",
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Chirag",
+      "to_user": "Diya",
+      "status": "missed",
+      "unpaid_inr": 82.46,
+      "due_date": "2026-06-27"
+    },
+    {
+      "tx_id": "GPAY-0106",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Diya",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 191.87,
+      "due_date": "2026-06-29"
+    },
+    {
+      "tx_id": "GPAY-0106",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Eshan",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 232.98,
+      "due_date": "2026-06-29"
+    },
+    {
+      "tx_id": "GPAY-0042",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Bhavna",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 228.25,
+      "due_date": "2026-07-02"
+    },
+    {
+      "tx_id": "GPAY-0017",
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Eshan",
+      "to_user": "Farah",
+      "status": "missed",
+      "unpaid_inr": 19.36,
+      "due_date": "2026-07-06"
+    },
+    {
+      "tx_id": "GPAY-0275",
+      "group_id": "Roommates_Apt4B",
+      "from_user": "Diya",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 166.94,
+      "due_date": "2026-07-08"
+    },
+    {
+      "tx_id": "GPAY-ANOM-01",
+      "group_id": "Office_Lunch_Squad",
+      "from_user": "Chirag",
+      "to_user": "Aarav",
+      "status": "partial",
+      "unpaid_inr": 7750.0,
+      "due_date": "2026-07-09"
+    }
+  ],
+  "sample_io": {
+    "1_equal_split_rotating_rounding_fairness": {
+      "input": "3 consecutive \u20b91,000.00 lunches paid by Aarav among [Aarav, Bhavna, Chirag]",
+      "output": [
+        {
+          "tx_id": "SAMPLE-EQ-1",
+          "owed_inr": {
+            "Aarav": 333.34,
+            "Bhavna": 333.33,
+            "Chirag": 333.33
+          },
+          "net_delta_inr": {
+            "Aarav": 666.66,
+            "Bhavna": -333.33,
+            "Chirag": -333.33
+          },
+          "rounding_adj_paise": {
+            "Aarav": 1,
+            "Bhavna": 0,
+            "Chirag": 0
+          }
+        },
+        {
+          "tx_id": "SAMPLE-EQ-2",
+          "owed_inr": {
+            "Aarav": 333.33,
+            "Bhavna": 333.34,
+            "Chirag": 333.33
+          },
+          "net_delta_inr": {
+            "Aarav": 666.67,
+            "Bhavna": -333.34,
+            "Chirag": -333.33
+          },
+          "rounding_adj_paise": {
+            "Aarav": 0,
+            "Bhavna": 1,
+            "Chirag": 0
+          }
+        },
+        {
+          "tx_id": "SAMPLE-EQ-3",
+          "owed_inr": {
+            "Aarav": 333.33,
+            "Bhavna": 333.33,
+            "Chirag": 333.34
+          },
+          "net_delta_inr": {
+            "Aarav": 666.67,
+            "Bhavna": -333.33,
+            "Chirag": -333.34
+          },
+          "rounding_adj_paise": {
+            "Aarav": 0,
+            "Bhavna": 0,
+            "Chirag": 1
+          }
+        }
+      ],
+      "cumulative_rounding_bias_millipaise": {
+        "Aarav": 1,
+        "Bhavna": 1,
+        "Chirag": 1
+      }
+    },
+    "2_weighted_split": {
+      "input": "\u20b946,000.00 rent paid by Aarav with room weights {Aarav:1.3, Bhavna:1.3, Chirag:1.0, Diya:1.0}",
+      "owed_inr": {
+        "Aarav": 13000.0,
+        "Bhavna": 13000.0,
+        "Chirag": 10000.0,
+        "Diya": 10000.0
+      },
+      "net_delta_inr": {
+        "Aarav": 33000.0,
+        "Bhavna": -13000.0,
+        "Chirag": -10000.0,
+        "Diya": -10000.0
+      }
+    },
+    "3_multi_payer_and_percentage_split": {
+      "input": "\u20b912,000.00 villa paid unevenly (Aarav \u20b98,500, Bhavna \u20b93,500), split [25%, 25%, 30%, 20%]",
+      "paid_by_inr": {
+        "Aarav": 8500.0,
+        "Bhavna": 3500.0,
+        "Farah": 0.0,
+        "Gaurav": 0.0
+      },
+      "owed_inr": {
+        "Aarav": 3000.0,
+        "Bhavna": 3000.0,
+        "Farah": 3600.0,
+        "Gaurav": 2400.0
+      },
+      "net_delta_inr": {
+        "Aarav": 5500.0,
+        "Bhavna": 500.0,
+        "Farah": -3600.0,
+        "Gaurav": -2400.0
+      }
+    },
+    "4_proportional_partial_refund": {
+      "input": "\u20b94,000.00 merchant partial refund credited to Aarav for SAMPLE-MULTI-01 (25/25/30/20)",
+      "refund_net_delta_inr": {
+        "Aarav": -3000.0,
+        "Bhavna": 1000.0,
+        "Farah": 1200.0,
+        "Gaurav": 800.0
+      },
+      "combined_net_after_refund_inr": {
+        "Aarav": 2500.0,
+        "Bhavna": 1500.0,
+        "Farah": -2400.0,
+        "Gaurav": -1600.0
+      }
+    },
+    "5_debt_simplification": {
+      "input_net_balances_inr": {
+        "Aarav": 4500.0,
+        "Bhavna": 1500.0,
+        "Chirag": -2000.0,
+        "Diya": -1500.0,
+        "Eshan": -2500.0
+      },
+      "simplified_transfers": [
+        {
+          "group_id": "Demo_Group",
+          "from_user": "Diya",
+          "to_user": "Bhavna",
+          "amount_paise": 150000,
+          "amount_inr": 1500.0,
+          "is_overdue_risk": false,
+          "reliability_note": "Trusted (Reliability 100.0/100)"
+        },
+        {
+          "group_id": "Demo_Group",
+          "from_user": "Eshan",
+          "to_user": "Aarav",
+          "amount_paise": 250000,
+          "amount_inr": 2500.0,
+          "is_overdue_risk": false,
+          "reliability_note": "Trusted (Reliability 100.0/100)"
+        },
+        {
+          "group_id": "Demo_Group",
+          "from_user": "Chirag",
+          "to_user": "Aarav",
+          "amount_paise": 200000,
+          "amount_inr": 2000.0,
+          "is_overdue_risk": false,
+          "reliability_note": "Trusted (Reliability 100.0/100)"
+        }
+      ]
+    }
+  }
+}

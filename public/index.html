@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPay Split — Google Pay-Inspired Expense Sharing & Data Science System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">₹</div>
+        <div>
+          <h1>GPay Split <span class="badge">Data Science &amp; Fairness Engine</span></h1>
+          <p class="subtitle">Hamilton Integer-Paise Apportionment • Graph Min-Cash-Flow • ML Risk &amp; Anomaly Analytics</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="Google_Pay_Expense_Sharing_Report.pdf" target="_blank" rel="noopener">
+          Download PDF Report
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpiGrid" aria-label="Pipeline Key Metrics"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="playground" role="tab">Interactive Splitter &amp; Debt Simplifier</button>
+      <button class="tab" data-tab="analytics" role="tab">Group &amp; User Analytics</button>
+      <button class="tab" data-tab="charts" role="tab">ML &amp; Visual Insights (6 Charts)</button>
+      <button class="tab" data-tab="methodology" role="tab">Fairness &amp; Edge Cases</button>
+    </nav>
+
+    <!-- Tab 1: Interactive Splitter & Debt Simplifier -->
+    <section class="tab-panel active" id="tab-playground">
+      <div class="preset-bar">
+        <span class="preset-label">Load Edge-Case Preset:</span>
+        <button class="chip" data-preset="equal_3x">3× ₹1,000 Equal Lunch (Rotating 1p)</button>
+        <button class="chip" data-preset="weighted_rent">₹46,000 Weighted Rent</button>
+        <button class="chip" data-preset="multi_payer">₹12,000 Multi-Payer + % Split</button>
+        <button class="chip" data-preset="partial_refund">+ ₹4,000 Proportional Refund</button>
+        <button class="chip chip-danger" data-preset="reset">Clear Group Ledger</button>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left: Transaction Builder -->
+        <div class="card">
+          <h2>Add Expense or Refund</h2>
+          <form id="splitForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="txDesc">Description</label>
+                <input id="txDesc" type="text" value="Team Dinner (Swiggy)" required />
+              </div>
+              <div class="field">
+                <label for="txType">Event Type</label>
+                <select id="txType">
+                  <option value="expense">Expense</option>
+                  <option value="refund">Merchant Refund (Reverses Shares)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="txAmount">Total Amount (INR ₹)</label>
+                <input id="txAmount" type="number" step="0.01" min="0.01" value="1000.00" required />
+              </div>
+              <div class="field">
+                <label for="splitMode">Split Mode</label>
+                <select id="splitMode">
+                  <option value="equal">Equal</option>
+                  <option value="weighted">Weighted (Room / Usage)</option>
+                  <option value="percentage">Percentage (%)</option>
+                  <option value="exact">Exact Amount (₹)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Participants, Upfront Payments (Multi-Payer) &amp; Split Params</label>
+              <div class="participants-table-wrap">
+                <table class="mini-table" id="participantsInputTable">
+                  <thead>
+                    <tr>
+                      <th>Include</th>
+                      <th>User</th>
+                      <th>Paid Upfront (₹)</th>
+                      <th id="paramColHeader">Weight / Share</th>
+                    </tr>
+                  </thead>
+                  <tbody id="participantsInputBody"></tbody>
+                </table>
+              </div>
+              <p class="hint" id="formHint">
+                Supports uneven multi-payer upfront contributions and exact integer-paise Hamilton rounding.
+              </p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Add to Group Ledger &amp; Simplify</button>
+              <button type="button" class="btn btn-outline" id="autoBalancePayerBtn">Set Aarav as Full Payer</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Ledger, Rounding Bias & Simplified Transfers -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>Simplified UPI Settlement Plan (Min-Cash-Flow)</h2>
+              <span class="pill pill-green" id="transferSavingsPill">0 transfers</span>
+            </div>
+            <div id="simplifiedTransfersList" class="transfer-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Net Balances &amp; Cumulative Rounding Fairness</h2>
+              <span class="pill pill-blue" id="zeroSumBadge">Zero-Sum Verified</span>
+            </div>
+            <div id="netBalancesGrid" class="balance-grid"></div>
+          </div>
+
+          <div class="card">
+            <h2>Group Transaction History (<span id="ledgerCount">0</span>)</h2>
+            <div id="liveLedgerList" class="ledger-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Group & User Analytics -->
+    <section class="tab-panel" id="tab-analytics">
+      <div class="card">
+        <h2>Group Spending &amp; Debt Reduction Summary</h2>
+        <div class="table-scroll">
+          <table class="data-table" id="groupAnalyticsTable">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Expenses</th>
+                <th>Refunds</th>
+                <th>Net Spend (₹)</th>
+                <th>Avg Tx (₹)</th>
+                <th>Top Category</th>
+                <th>Missed Vol (₹)</th>
+                <th>Raw → Simplified</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>User Cashflow, Payment Reliability &amp; K-Means Personas</h2>
+        <div class="table-scroll">
+          <table class="data-table" id="userAnalyticsTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Paid (₹)</th>
+                <th>Consumed (₹)</th>
+                <th>Net Balance (₹)</th>
+                <th>Paid/Consumed</th>
+                <th>On-Time</th>
+                <th>Missed</th>
+                <th>Reliability Score</th>
+                <th>ML Persona</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Detected Spending Anomalies (Isolation Forest + IQR)</h2>
+          <div class="table-scroll">
+            <table class="data-table" id="anomaliesTable">
+              <thead>
+                <tr>
+                  <th>Tx ID</th>
+                  <th>Group</th>
+                  <th>Description</th>
+                  <th>Amount (₹)</th>
+                  <th>Z-Score</th>
+                  <th>Iso Score</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>All Simplified UPI Transfers Across 4 Groups (18 Total)</h2>
+          <div class="table-scroll">
+            <table class="data-table" id="settlementsTable">
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>From → To</th>
+                  <th>Amount (₹)</th>
+                  <th>Risk Note</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Charts Gallery -->
+    <section class="tab-panel" id="tab-charts">
+      <div class="charts-grid" id="chartsGrid"></div>
+    </section>
+
+    <!-- Tab 4: Methodology & Edge Cases -->
+    <section class="tab-panel" id="tab-methodology">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Data Preprocessing &amp; Cleaning Audit (307 → 299 Rows)</h2>
+          <ul class="bullet-list" id="prepAuditList"></ul>
+        </div>
+        <div class="card">
+          <h2>ML &amp; Fairness Benchmarks</h2>
+          <div id="mlBenchmarksBox"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Edge-Case Handling Architecture</h2>
+        <div class="edge-grid">
+          <div class="edge-item">
+            <h3>1. Penny / Paisa Rounding Drift</h3>
+            <p>Converts all amounts to exact integer paise and applies Hamilton's Largest Remainder Method with a cumulative millipaise tie-breaker, reducing rounding standard deviation from <strong>17.22p</strong> (naive) to <strong>0.32p</strong> (-98.1%).</p>
+          </div>
+          <div class="edge-item">
+            <h3>2. Proportional Refunds &amp; Reversals</h3>
+            <p>Links refund events via <code>parent_tx_id</code>, inherits the parent expense's original split weights or percentages, and negates both upfront credit and owed shares so post-refund balances remain exact and zero-sum.</p>
+          </div>
+          <div class="edge-item">
+            <h3>3. Uneven Multi-Payer Contributions</h3>
+            <p>Supports arbitrary <code>paid_by</code> dictionaries alongside any split mode (equal, weighted, percentage, exact), netting each contributor's upfront cash against their fair share.</p>
+          </div>
+          <div class="edge-item">
+            <h3>4. Missed Payments &amp; Reliability Scoring</h3>
+            <p>Tracks per-debtor status (<code>settled</code>, <code>partial</code>, <code>missed</code>, <code>pending</code>) and <code>settled_ratio</code> to compute real-time overdue exposure and flag high-risk transfers via Logistic Regression (CV ROC-AUC = <strong>0.7182</strong>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Google Pay-Inspired Expense Sharing System • Python Data Science &amp; Fairness Engine • Deployed on Vercel
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

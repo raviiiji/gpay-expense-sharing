@@ -1,0 +1,116 @@
+{
+  "preprocessing": {
+    "raw_row_count": 307,
+    "cleaned_row_count": 299,
+    "duplicates_removed": 6,
+    "invalid_rows_dropped": 2,
+    "fx_conversions_applied": 16,
+    "categories_imputed": 11,
+    "participants_imputed": 9,
+    "refunds_linked": 5,
+    "outliers_flagged": 9,
+    "notes": [
+      "Normalized 16 foreign-currency transactions to INR.",
+      "Removed 6 duplicate webhook retries within 300s window.",
+      "Dropped 2 zero/corrupt transactions.",
+      "Imputed 11 missing categories via description keywords and 9 missing participant lists from group rosters.",
+      "Linked 5 refund events to parent expenses and flagged 9 IQR+Z-score outliers."
+    ]
+  },
+  "parity_jains_index": 0.9017,
+  "rounding_benchmark": {
+    "users": [
+      "Aarav",
+      "Bhavna",
+      "Chirag",
+      "Diya",
+      "Eshan",
+      "Farah",
+      "Gaurav",
+      "Hina",
+      "Ishaan",
+      "Jaya"
+    ],
+    "fair_bias_paise": {
+      "Aarav": 0.206,
+      "Bhavna": -0.281,
+      "Chirag": -0.135,
+      "Diya": 0.758,
+      "Eshan": 0.29,
+      "Farah": -0.072,
+      "Gaurav": -0.142,
+      "Hina": -0.109,
+      "Ishaan": -0.444,
+      "Jaya": -0.075
+    },
+    "naive_bias_paise": {
+      "Aarav": 39.206,
+      "Bhavna": 9.719,
+      "Chirag": 13.865,
+      "Diya": -0.242,
+      "Eshan": -15.71,
+      "Farah": -5.072,
+      "Gaurav": 3.858,
+      "Hina": -6.109,
+      "Ishaan": -15.444,
+      "Jaya": -24.075
+    },
+    "fair_max_abs_bias_paise": 0.758,
+    "naive_max_abs_bias_paise": 39.206,
+    "fair_std_paise": 0.322,
+    "naive_std_paise": 17.224,
+    "fair_gini": 0.4046,
+    "naive_gini": 0.4333
+  },
+  "cluster_meta": {
+    "pca_explained_variance_ratio": [
+      0.65,
+      0.1992
+    ],
+    "cluster_summary": {
+      "Anchor Payer": {
+        "paid_to_consumed_ratio": 1.21,
+        "reliability_score": 91.9,
+        "avg_delay_days": 2.08,
+        "net_balance_inr": 48048.01
+      },
+      "Balanced Settler": {
+        "paid_to_consumed_ratio": 0.93,
+        "reliability_score": 87.36,
+        "avg_delay_days": 3.35,
+        "net_balance_inr": -14884.76
+      },
+      "Late / High-Risk Settler": {
+        "paid_to_consumed_ratio": 0.88,
+        "reliability_score": 57.83,
+        "avg_delay_days": 9.55,
+        "net_balance_inr": -7224.07
+      }
+    }
+  },
+  "risk_model_metrics": {
+    "n_samples": 291,
+    "positive_rate": 0.4158,
+    "roc_auc_cv_mean": 0.7182,
+    "roc_auc_cv_std": 0.0541,
+    "accuracy_cv_mean": 0.6493,
+    "feature_coefficients": {
+      "log_amount": 0.3296,
+      "participant_count": 0.5754,
+      "is_custom_split": -0.147,
+      "max_debtor_missed_rate": 0.3227
+    }
+  },
+  "total_raw_transfers": 48,
+  "total_simplified_transfers": 18,
+  "total_anomalies_flagged": 14,
+  "total_overdue_exposure_inr": 272128.34,
+  "chart_paths": [
+    "outputs\\charts\\01_spending_by_category_and_group.png",
+    "outputs\\charts\\02_user_cashflow_and_balances.png",
+    "outputs\\charts\\03_monthly_spending_trends.png",
+    "outputs\\charts\\04_debt_simplification_network.png",
+    "outputs\\charts\\05_fairness_and_reliability_dashboard.png",
+    "outputs\\charts\\06_user_clustering_pca.png"
+  ]
+}
